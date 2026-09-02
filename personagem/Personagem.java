@@ -4,11 +4,11 @@ import java.util.Objects;
 import recompensa.Recompensa;
 
 /**
- * Representa um personagem do jogo.
+ * Representa a personagem do jogo.
  *
- * <p>Cada personagem possui um nome e uma quantidade de energia.
- * A energia aumenta se descansar ou receber uma recompensa.
- * A energia diminui se o personagem for atacado.
+ * <p>Cada personagem possui um nome, quantidade de vida e experiência.
+ * A experiência aumenta realizando as missões do jogo.
+ * A vida diminui se o personagem for atacado e aumenta caso ele descanse ou consuma algo.
  *
  * <p>A classe também armazena um contador com a quantidade de personagens criados.
  */
@@ -19,36 +19,42 @@ public class Personagem {
     /** Nome do personagem que não pode ser nulo nem vazio. */
     private final String nome;
 
-    /** Quantidade de energia do personagem. */
-    private int energia;
+    /** Quantidade de vida. */
+    private int vida;
+
+    /** Quantidade de experiência. */
+    private int experiencia;
+
+    /** Quantidade de vida máxima. */
+    private static int vidaMaxima;
 
     /** Quantidade de personagens criados. */
     private static int totalCriados;
 
-
     // == Construtores da classe personagem
 
     /**
-     * Cria um personagem com o nome informado e 100 pontos de energia como padrão.
+     * Cria uma personagem com o nome informado, 200 de vida e 0 de experiência.
      *
-     * @param nome nome do personagem.
+     * @param nome nome da personagem.
      * @throws NullPointerException tratamento para nome não informado, nulo.
-     * @throws IllegalArgumentException tratamento para nome sem caracteres, tipo "".
+     * @throws IllegalArgumentException tratamento para nome sem caracteres.
      */
     public Personagem(String nome) {
-        this(nome, 100);
+        this(nome, 200, 0);
     }
 
     /**
-     * Cria um personagem com o nome e a quantidade de energia informados.
+     * Cria uma personagem com o nome, quantidade de vida e experiência informados.
      *
-     * @param nome nome do personagem.
-     * @param energia quantidade inicial de energia do personagem.
+     * @param nome nome da personagem.
+     * @param vida quantidade inicial de vida da personagem.
+     * @param experiencia quantidade inicial de experiencia da personagem.
      * @throws NullPointerException tratamento para nome não informado, nulo.
      * @throws IllegalArgumentException tratamento para nome sem caracteres, tipo "".
      * @throws IllegalArgumentException tratamento para energia negativa informada.
      */
-    public Personagem(String nome, int energia) {
+    public Personagem(String nome, int vida, int experiencia) {
         this.nome = Objects.requireNonNull(nome, "nome obrigatório").trim();
 
         if (this.nome.isEmpty()) {
@@ -80,7 +86,7 @@ public class Personagem {
      */
     public void receber(Recompensa recompensa) {
         Objects.requireNonNull(recompensa, "recompensa obrigatória");
-        energia += recompensa.getEnergia();
+        energia += recompensa.getenergia();
     }
 
     /**
@@ -107,7 +113,7 @@ public class Personagem {
      *
      * @return energia atual
      */
-    public int getEnergia() { return energia; }
+    public int getenergia() { return energia; }
 
     /**
      * Retorna a quantidade total de personagens criados.
